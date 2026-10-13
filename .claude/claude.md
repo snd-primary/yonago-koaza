@@ -15,12 +15,12 @@
 - `data/raw/` 内のファイルは **一切変更しないこと**
 - ネットワークからデータを取ってこないこと（入力は上記のファイルのみ）
   - **例外：道路データ**。flat.html に重ねる主要道路だけは、OpenStreetMap（Overpass API）から取得してよい
-  - 取得は `npm run fetch-roads` だけで行い、取得結果は `data/osm/` に保存してコミットする。変換（`npm run build`）は保存済みのファイルだけを使い、ネットワークにはアクセスしない
+  - 取得は `pnpm run fetch-roads` だけで行い、取得結果は `data/osm/` に保存してコミットする。変換（`pnpm run build`）は保存済みのファイルだけを使い、ネットワークにはアクセスしない
   - OSM のデータを使う画面には「© OpenStreetMap contributors」（ODbL）を表示すること
 
 ## ツール
 
-- 基本は **mapshaper**（npm でローカルにインストールする。グローバルインストールはしない）
+- 基本は **mapshaper**（pnpm でローカルにインストールする。グローバルインストールはしない）
 - 必要なら GDAL（`ogr2ogr` / `ogrinfo`）を使ってよい。入っていなければ、入れる前に私に確認すること
 - 処理は **再実行できるスクリプト**にする（`package.json` の scripts か、シェルスクリプト）。手作業の手順を挟まないこと
 

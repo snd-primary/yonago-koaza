@@ -33,7 +33,7 @@ SQL
 } > "$OUT/basic.txt"
 
 # 文字コード：mapshaper で Shift_JIS として読んだ名前（GDAL の読みと照合用）
-npx mapshaper -i "$SRC" encoding=shift_jis -each 'n=S_NAME' -filter-fields KEY_CODE,S_NAME \
+pnpm exec mapshaper -i "$SRC" encoding=shift_jis -each 'n=S_NAME' -filter-fields KEY_CODE,S_NAME \
   -o "$TMP/names_sjis.csv" 2>/dev/null
 q "SELECT KEY_CODE, S_NAME FROM $LAYER" > "$TMP/names_gdal.csv"
 if diff -q <(sort "$TMP/names_sjis.csv" | tr -d '"') <(sort "$TMP/names_gdal.csv" | tr -d '"') >/dev/null; then
@@ -84,7 +84,7 @@ q "$(gaps_sql $LAYER)" > "$OUT/geom_gaps_raw.csv"
 # 簡略化で隙間ができるか（snap なし / あり）。出力は一時ファイルのみ
 for mode in nosnap snap; do
   opt=""; [ "$mode" = snap ] && opt="snap"
-  npx mapshaper -i "$SRC" encoding=shift_jis $opt -simplify 5% keep-shapes -o "$TMP/s_$mode.shp" 2>/dev/null
+  pnpm exec mapshaper -i "$SRC" encoding=shift_jis $opt -simplify 5% keep-shapes -o "$TMP/s_$mode.shp" 2>/dev/null
   q "$(gaps_sql "s_$mode")" "$TMP/s_$mode.shp" | sed "1s/^/mode,/;2s/^/$mode,/"
 done > "$OUT/simplify_gap_test.csv"
 

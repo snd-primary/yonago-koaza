@@ -9,13 +9,17 @@
     "build": "bash scripts/build.sh",
     "validate": "bash scripts/validate.sh",
     "preview": "python3 -m http.server 8765 -d data/out",
-    "fetch-roads": "bash scripts/fetch-roads.sh"
+    "fetch-roads": "bash scripts/fetch-roads.sh",
+    "deploy": "cf deploy"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
-    "mapshaper": "^0.7.80"
-  }
+    "cf": "^1.0.0-beta.14",
+    "mapshaper": "^0.7.80",
+    "wrangler": "^4.150.0"
+  },
+  "packageManager": "pnpm@11.20.0"
 }

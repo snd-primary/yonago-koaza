@@ -99,7 +99,7 @@
 				return name ? `県道${refs}号 ${name}` : `県道${refs}号`;
 			}
 
-			// data/out をルートにした HTTP サーバーから開く（npm run preview）。file:// では GeoJSON を読めない
+			// data/out をルートにした HTTP サーバーから開く（pnpm run preview）。file:// では GeoJSON を読めない
 			const variantUrl = (level) => `variants/shochiiki_${level}.geojson`;
 
 			const map = new maplibregl.Map({
@@ -147,9 +147,14 @@
 				const full = await (await fetch(variantUrl("full"))).json();
 				const colorByCode = assignColors(full.features);
 
-				map.addSource("areas", { type: "geojson", data: variantUrl(def) });
+				map.addSource("areas", {
+					type: "geojson",
+					data: variantUrl(def),
+					attribution:
+						'境界：<a href="https://www.e-stat.go.jp/" target="_blank">e-Stat</a> 令和2年国勢調査 小地域',
+				});
 				map.addSource("full", { type: "geojson", data: full });
-				// npm run build が OSM から切り抜いた主要道路（data/out/roads.geojson）
+				// pnpm run build が OSM から切り抜いた主要道路（data/out/roads.geojson）
 				const roads = await (await fetch("roads.geojson")).json();
 				for (const f of roads.features) f.properties.label = roadLabel(f.properties);
 				map.addSource("roads", {

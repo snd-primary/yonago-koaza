@@ -1,0 +1,11 @@
+# 依存パッケージのインストール時スクリプトを許可するかどうか
+allowBuilds:
+  # wrangler / cf が使うバイナリの確認・配置（cf dev や cf deploy で使う）
+  esbuild: true
+  workerd: true
+  # mapshaper の任意機能（GeoPackage 入出力・高速化）用のネイティブモジュール。このプロジェクトでは使わない
+  better-sqlite3: false
+  msgpackr-extract: false
+minimumReleaseAgeExclude:
+  - miniflare@5.20261006.2-beta
+  - wrangler@4.150.0

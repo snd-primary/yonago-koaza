@@ -1,7 +1,7 @@
 # フェーズ1 調査報告：米子市 小地域境界データ
 
 - 対象：`data/raw/r2ka31202.*`（e-Stat「令和2年国勢調査 小地域（町丁・字等別）」米子市、`A002005212020DDSWC31202`）
-- 調査スクリプト：`npm run inspect`（`scripts/inspect.sh`）→ 結果の生データは `data/inspect/`
+- 調査スクリプト：`pnpm run inspect`（`scripts/inspect.sh`）→ 結果の生データは `data/inspect/`
 - `data/raw/` のファイルは e-Stat の ZIP から展開したフォルダ（`A002005212020DDSWC31202/`）からコピーしたもの。誤って変更しないよう読み取り専用にしてある
 
 ## 要点
