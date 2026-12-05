@@ -34,6 +34,44 @@
 			#panel label {
 				display: block;
 			}
+			/* たたむと小さなボタンだけになり、半透明にして地図の邪魔をしない */
+			#panel {
+				transition: opacity 0.15s;
+			}
+			#panel-toggle {
+				float: right;
+				width: 28px;
+				height: 28px;
+				margin: -4px -8px 0 8px;
+				padding: 0;
+				border: 0;
+				border-radius: 6px;
+				background: none;
+				color: #444;
+				font: inherit;
+				font-size: 16px;
+				line-height: 1;
+				cursor: pointer;
+			}
+			#panel-toggle:hover {
+				background: rgba(0, 0, 0, 0.08);
+			}
+			#panel.collapsed {
+				padding: 0;
+				opacity: 0.45;
+			}
+			#panel.collapsed:hover,
+			#panel.collapsed:focus-within {
+				opacity: 1;
+			}
+			#panel.collapsed #panel-toggle {
+				float: none;
+				display: block;
+				margin: 0;
+			}
+			#panel.collapsed #panel-body {
+				display: none;
+			}
 			#info {
 				margin-top: 6px;
 				color: #444;
@@ -42,6 +80,16 @@
 	</head>
 	<body>
 		<div id="panel">
+			<button
+				type="button"
+				id="panel-toggle"
+				aria-controls="panel-body"
+				aria-expanded="true"
+				title="コントロールをたたむ"
+			>
+				−
+			</button>
+			<div id="panel-body">
 			<label
 				>簡略化
 				<select id="level"></select
@@ -53,9 +101,20 @@
 			<label><input type="checkbox" id="road-labels" checked /> 道路の路線名を表示</label>
 			<label><input type="checkbox" id="labels" checked /> 名前を表示</label>
 			<div id="info">区域をクリックすると属性を表示</div>
+			</div>
 		</div>
 		<div id="map"></div>
 		<script>
+			// 左上のコントロールをたたむ／ひらく
+			const panel = document.getElementById("panel");
+			const panelToggle = document.getElementById("panel-toggle");
+			panelToggle.addEventListener("click", () => {
+				const collapsed = panel.classList.toggle("collapsed");
+				panelToggle.textContent = collapsed ? "☰" : "−";
+				panelToggle.setAttribute("aria-expanded", String(!collapsed));
+				panelToggle.title = collapsed ? "コントロールをひらく" : "コントロールをたたむ";
+			});
+
 			// 隣り合う区域が同じ色にならないパステル 6 色（flat.html と同じ）
 			const PALETTE = ["#cfe3f5", "#f7dcc0", "#d4ecd0", "#e8d5f0", "#f6f0bf", "#f3cfd6"];
 
